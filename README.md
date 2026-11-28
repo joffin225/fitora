@@ -68,6 +68,7 @@ No Ollama? `FITORA_TAGGING=zero-shot scripts/run_local.sh` tags clothes instantl
 
 | Document | For |
 |---|---|
+| **[docs/USER_MANUAL.md](docs/USER_MANUAL.md)** | **Start here:** install, every screen and setting, tuning recommendations, your data (plain language) |
 | [docs/RUN_LOCALLY.md](docs/RUN_LOCALLY.md) | Starting, using and stopping Fitora day to day; troubleshooting |
 | [docs/PRD.md](docs/PRD.md) | Product requirements: problem, users, features, metrics, roadmap |
 | [docs/PRODUCT_DEVELOPMENT.md](docs/PRODUCT_DEVELOPMENT.md) | How Fitora works end to end, for technical and non-technical readers |

@@ -57,7 +57,10 @@ def active_compat(embedder: str):
             from pathlib import Path
 
             from ai.compat.model import load
-            model, meta = load(Path(row["path"]))
+            path = Path(row["path"])
+            if not path.exists():  # data folder was moved: look next to the other models
+                path = get_settings().paths.models / path.name
+            model, meta = load(path)
             _compat_cache.update(key=row["id"], model=model, meta={**meta, "id": row["id"]})
         except Exception as e:  # noqa: BLE001 - missing torch / file: fall back to zero-shot compatibility
             log.warning("compatibility model %s unavailable: %s", row["id"], e)
