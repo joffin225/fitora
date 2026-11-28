@@ -1,0 +1,18 @@
+# Fitora core (Python 3.11+). Tested set; the desktop app ships a lock file resolved at build time.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+python-multipart==0.0.34
+httpx==0.28.1
+pillow==13.0.0
+pillow-heif==1.9.0
+numpy==2.4.6
+PyYAML==6.0.4
+# fashion embeddings + learned compatibility (CPU / Apple GPU / CUDA)
+torch==2.15.0
+torchvision==0.29.2
+open_clip_torch==4.2.2
+transformers==5.24.1
+huggingface_hub==2.5.0
+sentencepiece==0.2.3
+protobuf==7.36.2

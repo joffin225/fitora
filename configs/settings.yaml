@@ -1,0 +1,53 @@
+# Fitora default settings.
+# Override any value with FITORA_* environment variables (or a .env file), or at runtime from the Settings page
+# (saved to <home>/settings.json). Business code never hard-codes a model name.
+
+app:
+  host: 127.0.0.1
+  port: 8000
+  log_level: INFO
+  ui_password: ""          # set before exposing Fitora beyond this computer
+  api_key: ""              # optional X-API-Key for scripts
+  session_secret: ""
+  session_days: 30
+  desktop: false
+
+storage:
+  home: ""                 # default: ./data when run from source; the desktop app uses ~/Library/Application Support/Fitora
+  seed_dir: "wardrobe_photos"   # folder the "Import photo folder" button reads (FITORA_SEED_DIR)
+
+llm:                       # vision-language model: tags garments, reads your photos, writes stylist notes
+  provider: ollama         # ollama | gemini | openai (any OpenAI-compatible API) | fake (tests)
+  model: qwen3-vl:8b-instruct
+  text_model: ""           # optional separate model for text-only steps
+  base_url: http://localhost:11434
+  api_key: ""
+  allow_external: false    # cloud providers are refused unless this is true (privacy by default)
+  num_ctx: 8192
+  timeout: 600
+
+vision:                    # fashion image-text embeddings (retrieval, zero-shot tags, style, compatibility)
+  embedder: marqo-fashionsiglip   # marqo-fashionsiglip | fashion-clip | siglip2 | fake
+  device: auto                    # auto | mps | cuda | cpu
+
+tagging:
+  strategy: vlm            # vlm (detailed, needs the LLM) | zero-shot (instant, embeddings only)
+
+recommend:
+  algorithm: hybrid        # hybrid | hybrid_llm | llm | rules | similarity
+  results: 3
+  diversity_lambda: 0.72   # MMR: 1 = pure score, lower = more varied outfits
+  weights:
+    compatibility: 0.40
+    context: 0.30
+    preference: 0.20
+    availability: 0.10
+  shortlist:
+    top: 12
+    bottom: 10
+    footwear: 6
+    outerwear: 4
+    accessory: 4
+
+weather:
+  enabled: true            # Open-Meteo, free, only the city name is sent

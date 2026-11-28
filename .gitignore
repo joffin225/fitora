@@ -1,0 +1,13 @@
+.venv/
+data/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+wardrobe_photos/
+dist/
+build/
+_site/
+/screens/
+build/

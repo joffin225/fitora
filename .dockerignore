@@ -1,0 +1,15 @@
+.venv
+data
+wardrobe_photos
+dist
+site
+docs
+tests
+packaging
+desktop
+.git
+.github
+.env
+**/__pycache__
+.DS_Store
+*.md

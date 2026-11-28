@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+playwright==1.65.2
+# optional: FAISS index for very large catalogues (>2,000 items); Fitora falls back to exact numpy search
+faiss-cpu==1.16.0

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install dependencies (CPU PyTorch; tests use fake models, so nothing large is downloaded)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchvision==0.29.2
+          pip install -r requirements.txt pytest==9.2.0
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Check JavaScript syntax
+        run: find web desktop site/assets -name "*.js" -print0 | xargs -0 -n1 node --check
+      - name: Check the public site builds
+        run: python scripts/build_site.py build --repo "${{ github.repository }}"

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Set up Fitora</title>
+  <link rel="stylesheet" href="../web/assets/css/app.css">
+  <style>
+    body { display: grid; place-items: start center; min-height: 100vh; padding: 40px 16px; }
+    .setup { width: min(760px, 100%); }
+    .hero { text-align: center; margin-bottom: 22px; }
+    .hero img { width: 64px; height: 64px; margin: 0 auto; }
+    .hero h1 { margin: 14px 0 6px; font-size: 26px; }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto; }
+    .st { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 18px; }
+    .st + .st { border-top: 1px solid var(--border); }
+    .st .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); font-weight: 700; }
+    .st.done .ic { background: var(--green-soft); color: var(--green); }
+    .st.running .ic { background: var(--accent-soft); color: var(--accent); }
+    .st.error .ic, .st.action .ic { background: var(--amber-soft); color: var(--amber); }
+    .st.skipped .ic { opacity: .6; }
+    .st h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .st .msg { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+    .st .why { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .st .progress, .st .row { margin-top: 10px; }
+    .log { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: pre-wrap; max-height: 180px; overflow: auto; margin-top: 10px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="setup">
+    <div class="hero">
+      <img src="../web/assets/img/logo.svg" alt="">
+      <h1>Welcome to Fitora</h1>
+      <p>Let's get the local AI ready. Everything downloads once and then runs on this Mac: your clothes and photos are
+        never uploaded. This takes 10–30 minutes depending on your connection (about 8 GB with the vision model).</p>
+    </div>
+    <div class="card" style="padding:0" id="steps"></div>
+    <div class="foot">
+      <span class="muted small" id="hint">You can keep using your Mac. If you quit, setup continues where it left off.</span>
+      <button class="btn primary" id="open" disabled>Open Fitora</button>
+    </div>
+    <details class="card" style="margin-top:14px"><summary>Details</summary><div class="log" id="log"></div></details>
+  </div>
+  <script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Fitora on Windows (Docker Desktop), Linux or a server.
+#   cp .env.example .env   # set FITORA_UI_PASSWORD
+#   docker compose up -d --build          → http://localhost:8000
+#   Prebuilt image: set FITORA_IMAGE=ghcr.io/<owner>/fitora:latest in .env, then  docker compose pull && docker compose up -d
+#   HTTPS with automatic certificates:     DOMAIN=fitora.example.com docker compose --profile https up -d
+#   NVIDIA GPU for Ollama:                 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# On a Mac, prefer the desktop app or scripts/run_local.sh: Docker on macOS cannot use the Apple GPU.
+name: fitora
+
+services:
+  ollama:
+    image: ollama/ollama:latest            # pin a tested tag for production
+    restart: unless-stopped
+    volumes: [ "ollama:/root/.ollama" ]
+    healthcheck: { test: ["CMD", "ollama", "list"], interval: 15s, timeout: 5s, retries: 10 }
+
+  ollama-pull:                             # one-shot: downloads the vision-language model the first time
+    image: ollama/ollama:latest
+    depends_on: { ollama: { condition: service_healthy } }
+    environment: { OLLAMA_HOST: "http://ollama:11434" }
+    entrypoint: ["ollama", "pull", "${FITORA_LLM_MODEL:-qwen3-vl:8b-instruct}"]
+    restart: "no"
+
+  fitora:
+    image: ${FITORA_IMAGE:-fitora:local}
+    build: .
+    restart: unless-stopped
+    environment:
+      FITORA_HOME: /data
+      FITORA_LLM_PROVIDER: ${FITORA_LLM_PROVIDER:-ollama}
+      FITORA_LLM_MODEL: ${FITORA_LLM_MODEL:-qwen3-vl:8b-instruct}
+      FITORA_LLM_BASE_URL: ${FITORA_LLM_BASE_URL:-http://ollama:11434}
+      FITORA_LLM_API_KEY: ${FITORA_LLM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FITORA_ALLOW_EXTERNAL_LLM: ${FITORA_ALLOW_EXTERNAL_LLM:-false}
+      FITORA_EMBEDDER: ${FITORA_EMBEDDER:-marqo-fashionsiglip}
+      FITORA_TAGGING: ${FITORA_TAGGING:-vlm}
+      FITORA_UI_PASSWORD: ${FITORA_UI_PASSWORD:?Set FITORA_UI_PASSWORD in .env before deploying}
+      FITORA_API_KEY: ${FITORA_API_KEY:-}
+      FITORA_SESSION_SECRET: ${FITORA_SESSION_SECRET:-}
+    ports: [ "${FITORA_PORT:-8000}:8000" ]
+    volumes: [ "data:/data", "models:/models" ]
+    depends_on: { ollama: { condition: service_healthy } }
+
+  caddy:                                   # optional HTTPS:  docker compose --profile https up -d
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    ports: [ "80:80", "443:443" ]
+    environment: { DOMAIN: "${DOMAIN:-localhost}" }
+    volumes: [ "./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data" ]
+    depends_on: [ fitora ]
+
+volumes: { ollama: {}, data: {}, models: {}, caddy: {} }
